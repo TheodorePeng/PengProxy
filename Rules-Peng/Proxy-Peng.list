@@ -106,4 +106,4 @@ DOMAIN-SUFFIX,macked.app
 
 # 🖥️ VPS & My Domain & 3X UI / Server Management
 DOMAIN,vps.theodorepeng.kdns.fr
-DOMAIN-SUFFIX,theodorepeng.kdns.fr
+# DOMAIN-SUFFIX,theodorepeng.kdns.fr
