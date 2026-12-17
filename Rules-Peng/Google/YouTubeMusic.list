@@ -1,0 +1,14 @@
+# NAME: Google-YouTubeMusic
+# AUTHOR: Peng
+# UPDATED: 2026-12-17
+# DESCRIPTION: YouTube Music specific routing rules.
+# FORMAT: Policy-less generic RULE-SET
+
+# Core Domain
+DOMAIN,music.youtube.com
+
+# Client User-Agent
+USER-AGENT,*YouTubeMusic*
+USER-AGENT,*com.google.ios.youtubemusic*
+USER-AGENT,YouTubeMusic*
+USER-AGENT,com.google.ios.youtubemusic*
