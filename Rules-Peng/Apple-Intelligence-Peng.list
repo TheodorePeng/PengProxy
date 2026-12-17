@@ -1,26 +1,51 @@
+
 # NAME: Apple-Intelligence-Peng
-# AUTHOR: Peng (split out from AI.list)
-# UPDATED: 2026-10-27
-# DESCRIPTION: Apple Intelligence / Siri endpoints, plus iCloud Private Relay
-#              (mask*.icloud.com / apple-relay.*) endpoints carried over from AI.list.
-# FORMAT: Policy-less generic RULE-SET (compatible with Surge, Loon, Shadowrocket)
+# AUTHOR: Peng
+# UPDATED: 2026-12-17
+# DESCRIPTION: Apple Intelligence / Siri AI / PCC
+# FORMAT: Policy-less generic RULE-SET
+# COMPATIBILITY: Shadowrocket, Surge, Loon
 
-# Apple Intelligence / Siri / Relay 建议走美国节点规则
+# 01. New Siri AI
+DOMAIN,api-siri-prod.apple.com
+DOMAIN,seed.siri.apple.com
+DOMAIN,seed-sequoia.siri.apple.com
+DOMAIN,seed-swallow.siri.apple.com
 
-DOMAIN,guzzoni.apple.com
-DOMAIN-SUFFIX,smoot.apple.com
+# 02. Regional Eligibility & Authorization
+DOMAIN,gspe1-ssl.ls.apple.com
+DOMAIN-SUFFIX,issuer.apple.com
+DOMAIN-SUFFIX,ropes.apple.com
+
+# 03. Private Cloud Compute & AI Relay
 DOMAIN-SUFFIX,apple-relay.apple.com
 DOMAIN-SUFFIX,apple-relay.cloudflare.com
 DOMAIN-SUFFIX,apple-relay.fastly-edge.com
+DOMAIN-SUFFIX,apple-relay.akamaized.net
 DOMAIN-SUFFIX,apple-relay.mask.apple-dns.net
-DOMAIN-SUFFIX,cp4.cloudflare.com
-DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
-DOMAIN-SUFFIX,gateway.icloud.com
-DOMAIN-SUFFIX,apps.mzstatic.com
+DOMAIN,apple-carry-relay.cloudflare.com
+DOMAIN,cp4.cloudflare.com
+
+# 04. Shared Relay Infrastructure
 DOMAIN,mask-api.fe.apple-dns.net
+DOMAIN,mask-api.fe2.apple-dns.net
 DOMAIN,mask-api.icloud.com
 DOMAIN,mask-t.apple-dns.net
 DOMAIN,mask.apple-dns.net
-DOMAIN-SUFFIX,ls.apple.com
-DOMAIN-SUFFIX,mask-h2.icloud.com
-DOMAIN-SUFFIX,mask.icloud.com
+DOMAIN,mask-h2.icloud.com
+DOMAIN,mask.icloud.com
+
+# 05. Apple Intelligence Image Processing
+DOMAIN,ss-cleanup-proxy-prod.us-east-1m.app.apple.com
+
+# 06. Optional Fallback Rules
+# Enable only when connection logs confirm necessity.
+# DOMAIN-SUFFIX,siri.apple.com
+# DOMAIN-SUFFIX,siri.com
+# DOMAIN-SUFFIX,guzzoni.apple.com
+# DOMAIN-SUFFIX,smoot.apple.com
+# DOMAIN,eligibility.apple.com
+# DOMAIN-SUFFIX,eligibility.apple
+# DOMAIN,probe.icloud.com
+# DOMAIN,metrics.icloud.com
+# DOMAIN-SUFFIX,app.apple.com
